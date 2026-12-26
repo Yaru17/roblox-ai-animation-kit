@@ -1,0 +1,160 @@
+{
+ "name": "SwordIdle",
+ "loop": true,
+ "priority": "Idle",
+ "prop": "sword",
+ "keys": [
+  {
+   "torso": {
+    "lean": 10,
+    "turn": -32,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 2,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 26,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.22,
+     -0.25
+    ]
+   },
+   "LL": {
+    "swing": -24,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.22,
+     0.3
+    ]
+   },
+   "RA": {
+    "swing": -34,
+    "out": 16,
+    "twist": -14,
+    "slide": [
+     0,
+     0.05,
+     0.25
+    ]
+   },
+   "LA": {
+    "swing": -58,
+    "out": -10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.05,
+     0.35
+    ]
+   },
+   "t": 0
+  },
+  {
+   "t": 0.8,
+   "torso": {
+    "lean": 12,
+    "turn": -33,
+    "roll": 0
+   },
+   "RA": {
+    "swing": -30,
+    "out": 17,
+    "twist": -14,
+    "slide": [
+     0,
+     -0.02,
+     0.25
+    ]
+   },
+   "LA": {
+    "swing": -54,
+    "out": -10,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.02,
+     0.35
+    ]
+   },
+   "RL": {
+    "swing": 27,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.28,
+     -0.25
+    ]
+   },
+   "LL": {
+    "swing": -25,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.28,
+     0.3
+    ]
+   }
+  },
+  {
+   "torso": {
+    "lean": 10,
+    "turn": -32,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 2,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 26,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.22,
+     -0.25
+    ]
+   },
+   "LL": {
+    "swing": -24,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.22,
+     0.3
+    ]
+   },
+   "RA": {
+    "swing": -34,
+    "out": 16,
+    "twist": -14,
+    "slide": [
+     0,
+     0.05,
+     0.25
+    ]
+   },
+   "LA": {
+    "swing": -58,
+    "out": -10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.05,
+     0.35
+    ]
+   },
+   "t": 1.6
+  }
+ ]
+}

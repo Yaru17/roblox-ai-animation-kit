@@ -1,0 +1,193 @@
+{
+ "name": "HitReact",
+ "priority": "Action3",
+ "keys": [
+  {
+   "t": 0,
+   "ease": "out",
+   "torso": {
+    "lean": 6,
+    "turn": 0,
+    "roll": 0
+   },
+   "RL": {
+    "swing": 10,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "LL": {
+    "swing": -10,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "RA": {
+    "swing": -14,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -14,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.05,
+   "ease": "out",
+   "torso": {
+    "lean": -30,
+    "turn": 26,
+    "roll": 8
+   },
+   "head": {
+    "pitch": -26,
+    "turn": 20
+   },
+   "RL": {
+    "swing": 30,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.35,
+     -0.2
+    ]
+   },
+   "LL": {
+    "swing": -26,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.3,
+     0.2
+    ]
+   },
+   "RA": {
+    "swing": -52,
+    "out": 34,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.1
+    ]
+   },
+   "LA": {
+    "swing": -66,
+    "out": 30,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.1
+    ]
+   }
+  },
+  {
+   "t": 0.14,
+   "ease": "inout",
+   "torso": {
+    "lean": -22,
+    "turn": 18,
+    "roll": 5
+   },
+   "head": {
+    "pitch": -12,
+    "turn": 10
+   },
+   "RL": {
+    "swing": 34,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.35,
+     -0.25
+    ]
+   },
+   "LL": {
+    "swing": -18,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.25,
+     0.1
+    ]
+   }
+  },
+  {
+   "t": 0.36,
+   "torso": {
+    "lean": 6,
+    "turn": 0,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 0,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 10,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "LL": {
+    "swing": -10,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "RA": {
+    "swing": -14,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -14,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

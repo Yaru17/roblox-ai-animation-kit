@@ -1,0 +1,156 @@
+{
+ "name": "WallJump",
+ "free": true,
+ "priority": "Action3",
+ "keys": [
+  {
+   "t": 0,
+   "ease": "out",
+   "torso": {
+    "lean": 30,
+    "turn": 0,
+    "roll": 0,
+    "y": -0.3
+   },
+   "RL": {
+    "swing": 40,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     1.1,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": 24,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     1.0,
+     -0.2
+    ]
+   },
+   "RA": {
+    "swing": 40,
+    "out": 20,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": 40,
+    "out": 20,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.09,
+   "ease": "out",
+   "torso": {
+    "lean": 34,
+    "turn": 0,
+    "roll": 0,
+    "y": 0.2
+   },
+   "RL": {
+    "swing": 62,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.2,
+     -0.1
+    ]
+   },
+   "LL": {
+    "swing": 38,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": -140,
+    "out": 20,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0.2
+    ]
+   },
+   "LA": {
+    "swing": -112,
+    "out": 30,
+    "twist": 0,
+    "slide": [
+     0,
+     0.3,
+     0.2
+    ]
+   }
+  },
+  {
+   "t": 0.42,
+   "torso": {
+    "lean": 10,
+    "turn": 0,
+    "roll": 0,
+    "y": 0
+   },
+   "RL": {
+    "swing": -34,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0.3
+    ]
+   },
+   "LL": {
+    "swing": 28,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": -56,
+    "out": 56,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -50,
+    "out": 60,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0
+    ]
+   }
+  }
+ ]
+}

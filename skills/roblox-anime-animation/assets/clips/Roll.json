@@ -1,0 +1,272 @@
+{
+ "name": "Roll",
+ "free": true,
+ "priority": "Action2",
+ "legs": "body",
+ "keys": [
+  {
+   "t": 0,
+   "ease": "in",
+   "torso": {
+    "lean": 38,
+    "turn": 0,
+    "roll": 0,
+    "y": -0.7
+   },
+   "head": {
+    "pitch": 30
+   },
+   "RL": {
+    "swing": -34,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.9,
+     0.4
+    ]
+   },
+   "LL": {
+    "swing": 30,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": -96,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.3
+    ]
+   },
+   "LA": {
+    "swing": -96,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.3
+    ]
+   }
+  },
+  {
+   "t": 0.12,
+   "ease": "linear",
+   "torso": {
+    "lean": 120,
+    "turn": 0,
+    "roll": 0,
+    "y": -1.5
+   },
+   "head": {
+    "pitch": 140
+   },
+   "RL": {
+    "swing": -70,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.85
+    ]
+   },
+   "LL": {
+    "swing": -58,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.75
+    ]
+   },
+   "RA": {
+    "swing": -78,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.45
+    ]
+   },
+   "LA": {
+    "swing": -78,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.45
+    ]
+   }
+  },
+  {
+   "t": 0.34,
+   "ease": "linear",
+   "torso": {
+    "lean": 290,
+    "turn": 0,
+    "roll": 0,
+    "y": -1.6
+   },
+   "head": {
+    "pitch": 310
+   },
+   "RL": {
+    "swing": -70,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.85
+    ]
+   },
+   "LL": {
+    "swing": -58,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.75
+    ]
+   },
+   "RA": {
+    "swing": -78,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.45
+    ]
+   },
+   "LA": {
+    "swing": -78,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.45
+    ]
+   }
+  },
+  {
+   "t": 0.46,
+   "ease": "out",
+   "torso": {
+    "lean": 392,
+    "turn": 0,
+    "roll": 0,
+    "y": -1.0
+   },
+   "head": {
+    "pitch": 372
+   },
+   "RL": {
+    "swing": -52,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     1.1,
+     0.5
+    ]
+   },
+   "LL": {
+    "swing": 38,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.8,
+     -0.2
+    ]
+   },
+   "RA": {
+    "swing": -30,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -50,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.6,
+   "torso": {
+    "lean": 376,
+    "turn": 0,
+    "roll": 0,
+    "y": -0.12
+   },
+   "head": {
+    "pitch": 360
+   },
+   "RL": {
+    "swing": -22,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.12,
+     0.1
+    ]
+   },
+   "LL": {
+    "swing": 26,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.12,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": 20,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -36,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

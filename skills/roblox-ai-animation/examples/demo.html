@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Roblox AI animation demo</title>
+<style>body{margin:0;background:#1c2140;color:#fff;font:15px system-ui}canvas{display:block}#t{position:fixed;left:16px;right:16px;bottom:16px;width:calc(100% - 32px)}p{position:fixed;top:8px;left:16px;color:#2a1c10}</style>
+<p>Two fighters on one clock. Drag the bar to look at any moment.</p><input id="t" type="range" min="0" max="10" step="0.01" value="0" aria-label="Time in seconds">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three'; import { createMover } from '../scripts/play-moves.js';
+const data = await (await fetch('./duel.anim.json')).json(), move = createMover(THREE, data);
+const R = new THREE.WebGLRenderer({ antialias: true }); R.shadowMap.enabled = true; document.body.prepend(R.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color('#ffc58a'); const c = new THREE.PerspectiveCamera(36, 1, .1, 200);
+s.add(new THREE.HemisphereLight('#fff2e0', '#8a6a9a', 1.8)); const sun = new THREE.DirectionalLight('#fff', 2.2); sun.position.set(-6, 14, 12); sun.castShadow = true; Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -6 }); s.add(sun);
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: '#b98078' })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; s.add(floor);
+const box = (p, w, h, d, x, y, z, col) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshStandardMaterial({ color: col, roughness: .6 })); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; p.add(m); return m; };
+function makeBody(shirt, pants, skin) {
+  const b = { root: new THREE.Group() }; s.add(b.root); box(b.root, 2, 2, 1, 0, 3, 0, shirt);
+  for (const k of ['RA', 'LA', 'RL', 'LL', 'H']) b.root.add(b[k] = new THREE.Group());
+  box(b.RA, 1, 2, 1, -.5, -.5, 0, shirt); box(b.LA, 1, 2, 1, .5, -.5, 0, shirt); box(b.RL, 1, 2, 1, .5, -1, 0, pants); box(b.LL, 1, 2, 1, -.5, -1, 0, pants); box(b.H, 1.2, 1.2, 1.2, 0, .6, 0, skin);
+  for (const x of [-.25, .25]) box(b.H, .14, .24, .05, x, .7, .61, '#222'); return b;
+}
+const hero = makeBody('#2f6bff', '#2a2f45', '#f0c49a'), rival = makeBody('#8a2a3a', '#33202a', '#e0b050');
+box(hero.RA, .16, .16, 4, -.5, -1.4, 2, '#e8ecff');                        // the sword is a child of the hand, so it never floats
+const bar = document.getElementById('t'); let drag = false; bar.onpointerdown = () => drag = true; bar.onpointerup = () => drag = false;
+const draw = (t) => { move(hero, 'Hero', t, { x: -4, heading: Math.PI / 2 }); move(rival, 'Rival', t, { x: 3, heading: -Math.PI / 2 }); const w = innerWidth, h = innerHeight; R.setSize(w, h); c.aspect = w / h; c.position.set(1.4, 4.4, Math.max(29, 29 * h / w)); c.lookAt(1.4, 4, 0); c.updateProjectionMatrix(); R.render(s, c); };
+window.draw = draw; let last = performance.now(), t = 0; const loop = (n) => { if (drag) t = +bar.value; else { t = (t + (n - last) / 1000) % 10; bar.value = t; } last = n; draw(t); requestAnimationFrame(loop); }; if (!location.hash) requestAnimationFrame(loop); window.ready = 1;
+</script>

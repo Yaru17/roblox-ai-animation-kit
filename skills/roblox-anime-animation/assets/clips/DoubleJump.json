@@ -1,0 +1,219 @@
+{
+ "name": "DoubleJump",
+ "free": true,
+ "priority": "Action2",
+ "legs": "body",
+ "keys": [
+  {
+   "t": 0,
+   "ease": "in",
+   "torso": {
+    "lean": 8,
+    "turn": 0,
+    "roll": 0,
+    "y": 0
+   },
+   "head": {
+    "pitch": 8
+   },
+   "RL": {
+    "swing": 10,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LL": {
+    "swing": 24,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "RA": {
+    "swing": -160,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -160,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.1,
+   "ease": "linear",
+   "torso": {
+    "lean": 92,
+    "turn": 0,
+    "roll": 0,
+    "y": 0.5
+   },
+   "head": {
+    "pitch": 92
+   },
+   "RL": {
+    "swing": -78,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.75
+    ]
+   },
+   "LL": {
+    "swing": -62,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     1.1,
+     0.6
+    ]
+   },
+   "RA": {
+    "swing": -64,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.5
+    ]
+   },
+   "LA": {
+    "swing": -64,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "t": 0.3,
+   "ease": "out",
+   "torso": {
+    "lean": 300,
+    "turn": 0,
+    "roll": 0,
+    "y": 0.5
+   },
+   "head": {
+    "pitch": 300
+   },
+   "RL": {
+    "swing": -78,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.75
+    ]
+   },
+   "LL": {
+    "swing": -62,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     1.1,
+     0.6
+    ]
+   },
+   "RA": {
+    "swing": -64,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.5
+    ]
+   },
+   "LA": {
+    "swing": -64,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.5
+    ]
+   }
+  },
+  {
+   "t": 0.46,
+   "torso": {
+    "lean": 368,
+    "turn": 0,
+    "roll": 0,
+    "y": 0
+   },
+   "head": {
+    "pitch": 364
+   },
+   "RL": {
+    "swing": -18,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0.1
+    ]
+   },
+   "LL": {
+    "swing": 24,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.3,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": -44,
+    "out": 66,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -44,
+    "out": 66,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0
+    ]
+   }
+  }
+ ]
+}

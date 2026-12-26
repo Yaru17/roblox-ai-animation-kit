@@ -1,0 +1,140 @@
+{
+ "name": "Block",
+ "loop": true,
+ "priority": "Action",
+ "prop": "sword",
+ "keys": [
+  {
+   "torso": {
+    "lean": 16,
+    "turn": -12,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 6,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 34,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.5,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": -30,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.5,
+     0.35
+    ]
+   },
+   "RA": {
+    "swing": -88,
+    "out": -26,
+    "twist": 70,
+    "slide": [
+     -0.25,
+     0.1,
+     0.3
+    ]
+   },
+   "LA": {
+    "swing": -96,
+    "out": -24,
+    "twist": 0,
+    "slide": [
+     -0.2,
+     0.1,
+     0.4
+    ]
+   },
+   "t": 0
+  },
+  {
+   "t": 0.5,
+   "torso": {
+    "lean": 18,
+    "turn": -12,
+    "roll": 0
+   },
+   "RL": {
+    "swing": 35,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.56,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": -31,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.56,
+     0.35
+    ]
+   }
+  },
+  {
+   "torso": {
+    "lean": 16,
+    "turn": -12,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 6,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 34,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.5,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": -30,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.5,
+     0.35
+    ]
+   },
+   "RA": {
+    "swing": -88,
+    "out": -26,
+    "twist": 70,
+    "slide": [
+     -0.25,
+     0.1,
+     0.3
+    ]
+   },
+   "LA": {
+    "swing": -96,
+    "out": -24,
+    "twist": 0,
+    "slide": [
+     -0.2,
+     0.1,
+     0.4
+    ]
+   },
+   "t": 1.0
+  }
+ ]
+}

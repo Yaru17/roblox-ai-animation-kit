@@ -1,0 +1,140 @@
+{
+ "name": "CannonAim",
+ "loop": true,
+ "priority": "Action",
+ "prop": "cannon",
+ "keys": [
+  {
+   "torso": {
+    "lean": 10,
+    "turn": -38,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 2,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 32,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": -30,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0.35
+    ]
+   },
+   "RA": {
+    "swing": -92,
+    "out": -34,
+    "twist": 0,
+    "slide": [
+     -0.1,
+     0.05,
+     0.35
+    ]
+   },
+   "LA": {
+    "swing": -86,
+    "out": 22,
+    "twist": 0,
+    "slide": [
+     -0.3,
+     0,
+     0.7
+    ]
+   },
+   "t": 0
+  },
+  {
+   "t": 0.7,
+   "torso": {
+    "lean": 11,
+    "turn": -38,
+    "roll": 0
+   },
+   "RL": {
+    "swing": 33,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.44,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": -31,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.44,
+     0.35
+    ]
+   }
+  },
+  {
+   "torso": {
+    "lean": 10,
+    "turn": -38,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 2,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 32,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": -30,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0.35
+    ]
+   },
+   "RA": {
+    "swing": -92,
+    "out": -34,
+    "twist": 0,
+    "slide": [
+     -0.1,
+     0.05,
+     0.35
+    ]
+   },
+   "LA": {
+    "swing": -86,
+    "out": 22,
+    "twist": 0,
+    "slide": [
+     -0.3,
+     0,
+     0.7
+    ]
+   },
+   "t": 1.4
+  }
+ ]
+}

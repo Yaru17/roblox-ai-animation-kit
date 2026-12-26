@@ -1,0 +1,139 @@
+{
+ "name": "SlideLoop",
+ "loop": true,
+ "priority": "Action",
+ "keys": [
+  {
+   "torso": {
+    "lean": -58,
+    "turn": 34,
+    "roll": 0
+   },
+   "head": {
+    "pitch": -8,
+    "turn": 0
+   },
+   "RL": {
+    "swing": -84,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.35,
+     0.5
+    ]
+   },
+   "LL": {
+    "swing": -58,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.35
+    ]
+   },
+   "RA": {
+    "swing": 34,
+    "out": 30,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.1,
+     -0.1
+    ]
+   },
+   "LA": {
+    "swing": -70,
+    "out": 24,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.2
+    ]
+   },
+   "t": 0
+  },
+  {
+   "t": 0.14,
+   "torso": {
+    "lean": -60,
+    "turn": 35,
+    "roll": 1
+   },
+   "LA": {
+    "swing": -74,
+    "out": 26,
+    "twist": 0,
+    "slide": [
+     0,
+     0.12,
+     0.2
+    ]
+   },
+   "RA": {
+    "swing": 38,
+    "out": 31,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.1,
+     -0.1
+    ]
+   }
+  },
+  {
+   "torso": {
+    "lean": -58,
+    "turn": 34,
+    "roll": 0
+   },
+   "head": {
+    "pitch": -8,
+    "turn": 0
+   },
+   "RL": {
+    "swing": -84,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.35,
+     0.5
+    ]
+   },
+   "LL": {
+    "swing": -58,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.35
+    ]
+   },
+   "RA": {
+    "swing": 34,
+    "out": 30,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.1,
+     -0.1
+    ]
+   },
+   "LA": {
+    "swing": -70,
+    "out": 24,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.2
+    ]
+   },
+   "t": 0.28
+  }
+ ]
+}

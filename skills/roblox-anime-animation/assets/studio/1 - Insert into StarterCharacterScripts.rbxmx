@@ -1,0 +1,853 @@
+<roblox version="4"><Item class="ModuleScript" referent="RBX6"><Properties><string name="Name">AnimationLibrary</string><ProtectedString name="Source"><![CDATA[-- AnimationLibrary (ModuleScript, parent: StarterPlayer > StarterCharacterScripts)
+-- The ONE place for every animation ID. All movement scripts load through here.
+-- R6 and R15 need different animations: an R6 animation does not move an R15 body.
+-- Fill in the row for your rig; the script checks the character and picks the right row.
+
+local IDS = {
+	R6 = {
+		NormalRun = "rbxassetid://NORMAL_RUN_ID",
+		AnimeSprint = "rbxassetid://ANIME_RUN_ID",
+		Jump = "rbxassetid://JUMP_ID",
+		DoubleJump = "rbxassetid://DOUBLE_JUMP_ID",
+		Landing = "rbxassetid://LANDING_ID",
+		WallRunLeft = "rbxassetid://WALL_RUN_LEFT_ID",
+		WallRunRight = "rbxassetid://WALL_RUN_RIGHT_ID",
+		WallJump = "rbxassetid://WALL_JUMP_ID",
+		PhaseDash = "rbxassetid://PHASE_DASH_ID",
+	},
+	R15 = {
+		NormalRun = "rbxassetid://NORMAL_RUN_ID",
+		AnimeSprint = "rbxassetid://ANIME_RUN_ID",
+		Jump = "rbxassetid://JUMP_ID",
+		DoubleJump = "rbxassetid://DOUBLE_JUMP_ID",
+		Landing = "rbxassetid://LANDING_ID",
+		WallRunLeft = "rbxassetid://WALL_RUN_LEFT_ID",
+		WallRunRight = "rbxassetid://WALL_RUN_RIGHT_ID",
+		WallJump = "rbxassetid://WALL_JUMP_ID",
+		PhaseDash = "rbxassetid://PHASE_DASH_ID",
+	},
+}
+
+-- Before you upload anything: put the "AnimePack" folder in ReplicatedStorage. In Studio playtests the
+-- script then plays those R6 clips directly. A published game always needs the real IDs above.
+local TEST_CLIPS = {
+	NormalRun = "NormalRun", AnimeSprint = "AnimeSprint", Jump = "Jump", DoubleJump = "DoubleJump", Landing = "Landing",
+	WallRunLeft = "WallRunLeft", WallRunRight = "WallRunRight", WallJump = "WallJump", PhaseDash = "PhaseDash",
+}
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local AnimationLibrary = {}
+
+local function testId(humanoid: Humanoid, name: string): string?
+	if not RunService:IsStudio() or humanoid.RigType ~= Enum.HumanoidRigType.R6 then
+		return nil
+	end
+	local folder = ReplicatedStorage:FindFirstChild("AnimePack")
+	local clip = folder and folder:FindFirstChild(TEST_CLIPS[name])
+	if not clip then
+		return nil
+	end
+	return game:GetService("KeyframeSequenceProvider"):RegisterKeyframeSequence(clip)
+end
+
+-- Returns an AnimationTrack, or nil (with a warning) when there is no ID and no test clip,
+-- so the movement itself can be tested before the animations exist.
+function AnimationLibrary.load(humanoid: Humanoid, name: string, priority: Enum.AnimationPriority, looped: boolean): AnimationTrack?
+	local id: string? = IDS[humanoid.RigType.Name][name]
+	if not string.match(id :: string, "%d+$") then
+		id = testId(humanoid, name)
+	end
+	if not id then
+		warn(`[Movement] No {humanoid.RigType.Name} animation ID for {name} yet. Add it in AnimationLibrary.`)
+		return nil
+	end
+
+	local animation = Instance.new("Animation")
+	animation.Name = name
+	animation.AnimationId = id :: string
+
+	local animator = humanoid:WaitForChild("Animator") :: Animator
+	local track = animator:LoadAnimation(animation)
+	track.Priority = priority
+	track.Looped = looped
+	return track
+end
+
+return AnimationLibrary
+]]></ProtectedString></Properties></Item><Item class="LocalScript" referent="RBX5"><Properties><string name="Name">MovementController</string><ProtectedString name="Source"><![CDATA[-- MovementController (LocalScript, parent: StarterPlayer > StarterCharacterScripts)
+-- Walk, normal run and anime sprint. Works with R6 and R15.
+-- Roblox runs a fresh copy every time the character spawns.
+
+local RunService = game:GetService("RunService")
+
+local character = script.Parent
+local humanoid = character:WaitForChild("Humanoid") :: Humanoid
+
+local Config = require(script:WaitForChild("Config"))
+local InputController = require(script:WaitForChild("InputController"))
+local AnimationController = require(script:WaitForChild("AnimationController"))
+local CameraController = require(script:WaitForChild("CameraController"))
+local AnimationLibrary = require(character:WaitForChild("AnimationLibrary"))
+
+local animations = AnimationController.new(humanoid, AnimationLibrary, Config)
+local camera = CameraController.new(Config.CameraTween)
+
+local connections: { RBXScriptConnection } = {}
+
+local function update()
+	local modeName = InputController.getMode(Config)
+	local mode = Config.Modes[modeName]
+
+	local moving = humanoid.MoveDirection.Magnitude > 0
+	local grounded = humanoid.FloorMaterial ~= Enum.Material.Air
+
+	-- JumpController sets "SpeedOverride" while the player recovers from a hard landing
+	local speed = character:GetAttribute("SpeedOverride") or mode.WalkSpeed
+	if humanoid.WalkSpeed ~= speed then
+		humanoid.WalkSpeed = speed
+	end
+
+	-- run animation: only while moving on the ground
+	animations:play(if moving and grounded and mode.Animation then modeName else nil)
+
+	-- the wider view stays through a jump, and goes back to normal when you stand still
+	camera:setFieldOfView(if moving then mode.FieldOfView else Config.Modes.Walk.FieldOfView)
+end
+
+local function cleanUp()
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	table.clear(connections)
+	animations:destroy()
+	camera:setFieldOfView(Config.Modes.Walk.FieldOfView)
+end
+
+table.insert(connections, RunService.Heartbeat:Connect(update))
+
+-- a jump stops the run at once, without waiting for the feet to leave the floor
+table.insert(connections, humanoid.StateChanged:Connect(function(_, state)
+	if state == Enum.HumanoidStateType.Jumping or state == Enum.HumanoidStateType.Freefall then
+		animations:play(nil)
+	end
+end))
+
+humanoid.Died:Once(cleanUp)
+]]></ProtectedString><bool name="Disabled">false</bool></Properties><Item class="ModuleScript" referent="RBX1"><Properties><string name="Name">Config</string><ProtectedString name="Source"><![CDATA[-- Config (ModuleScript, child of MovementController)
+-- Speeds, keys and camera. Animation IDs live in AnimationLibrary.
+
+local Config = {}
+
+-- Keys (hold). If both are held, the sprint wins.
+Config.RunKey = Enum.KeyCode.LeftControl
+Config.SprintKey = Enum.KeyCode.LeftShift
+
+-- true = the character runs without holding a key (walking is then never used)
+Config.RunByDefault = false
+
+Config.Modes = {
+	Walk = {
+		WalkSpeed = 12,
+		FieldOfView = 70,
+		-- no Animation: Roblox's own Animate script plays the walk
+	},
+	NormalRun = {
+		WalkSpeed = 20,
+		FieldOfView = 76,
+		Animation = "NormalRun",
+		Priority = Enum.AnimationPriority.Movement,
+	},
+	AnimeSprint = {
+		WalkSpeed = 36,
+		FieldOfView = 88,
+		Animation = "AnimeSprint",
+		Priority = Enum.AnimationPriority.Action,
+	},
+}
+
+Config.FadeIn = 0.12 -- seconds to blend into a run
+Config.FadeOut = 0 -- 0 = stops immediately when you stop or jump
+
+Config.CameraTween = TweenInfo.new(0.35, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+
+return Config
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX2"><Properties><string name="Name">InputController</string><ProtectedString name="Source"><![CDATA[-- InputController (ModuleScript, child of MovementController)
+-- Answers one question: which mode do the held keys ask for?
+
+local UserInputService = game:GetService("UserInputService")
+
+local InputController = {}
+
+function InputController.getMode(config): string
+	-- typing in chat must not start a run
+	if UserInputService:GetFocusedTextBox() == nil then
+		if UserInputService:IsKeyDown(config.SprintKey) then
+			return "AnimeSprint"
+		end
+		if UserInputService:IsKeyDown(config.RunKey) then
+			return "NormalRun"
+		end
+	end
+
+	return if config.RunByDefault then "NormalRun" else "Walk"
+end
+
+return InputController
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX3"><Properties><string name="Name">AnimationController</string><ProtectedString name="Source"><![CDATA[-- AnimationController (ModuleScript, child of MovementController)
+-- Loads the two run animations and makes sure only one of them plays at a time.
+
+local AnimationController = {}
+AnimationController.__index = AnimationController
+
+function AnimationController.new(humanoid: Humanoid, library, config)
+	local self = setmetatable({}, AnimationController)
+	self._config = config
+	self._tracks = {}
+	self._current = nil
+
+	for modeName, mode in config.Modes do
+		if mode.Animation then
+			self._tracks[modeName] = library.load(humanoid, mode.Animation, mode.Priority, true)
+		end
+	end
+
+	return self
+end
+
+-- modeName = "NormalRun", "AnimeSprint", or nil for no run animation
+function AnimationController:play(modeName: string?)
+	local nextTrack = if modeName then self._tracks[modeName] else nil
+	if nextTrack == self._current and (nextTrack == nil or nextTrack.IsPlaying) then
+		return
+	end
+
+	if self._current and self._current ~= nextTrack then
+		-- run to sprint blends; stopping and jumping cut at once
+		self._current:Stop(if nextTrack then self._config.FadeIn else self._config.FadeOut)
+	end
+
+	self._current = nextTrack
+	if nextTrack then
+		nextTrack:Play(self._config.FadeIn)
+	end
+end
+
+function AnimationController:destroy()
+	for _, track in self._tracks do
+		track:Stop(0)
+		track:Destroy()
+	end
+	table.clear(self._tracks)
+	self._current = nil
+end
+
+return AnimationController
+]]></ProtectedString></Properties></Item><Item class="ModuleScript" referent="RBX4"><Properties><string name="Name">CameraController</string><ProtectedString name="Source"><![CDATA[-- CameraController (ModuleScript, child of MovementController)
+-- Smoothly changes the camera's field of view.
+
+local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
+
+local CameraController = {}
+CameraController.__index = CameraController
+
+function CameraController.new(tweenInfo: TweenInfo)
+	return setmetatable({ _info = tweenInfo, _target = nil, _tween = nil }, CameraController)
+end
+
+function CameraController:setFieldOfView(fieldOfView: number)
+	local camera = Workspace.CurrentCamera
+	if not camera or self._target == fieldOfView then
+		return
+	end
+	self._target = fieldOfView
+
+	if self._tween then
+		self._tween:Cancel()
+	end
+	self._tween = TweenService:Create(camera, self._info, { FieldOfView = fieldOfView })
+	self._tween:Play()
+end
+
+function CameraController:destroy()
+	if self._tween then
+		self._tween:Cancel()
+		self._tween = nil
+	end
+end
+
+return CameraController
+]]></ProtectedString></Properties></Item></Item><Item class="LocalScript" referent="RBX7"><Properties><string name="Name">JumpController</string><ProtectedString name="Source"><![CDATA[-- JumpController (LocalScript, parent: StarterPlayer > StarterCharacterScripts)
+-- Custom jump animation, double jump with a shockwave, and hard landings.
+
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+
+local DOUBLE_JUMP_SPEED = 55 -- upward studs per second (Roblox's normal jump starts at about 50)
+local SHOCKWAVE_TIME = 0.2
+local HARD_FALL_STUDS = 25
+local LANDING_WALK_SPEED = 6
+local LANDING_SLOW_TIME = 0.4
+
+local character = script.Parent
+local humanoid = character:WaitForChild("Humanoid") :: Humanoid
+local root = character:WaitForChild("HumanoidRootPart") :: BasePart
+local AnimationLibrary = require(character:WaitForChild("AnimationLibrary"))
+
+local Priority = Enum.AnimationPriority
+local State = Enum.HumanoidStateType
+
+local jumpTrack = AnimationLibrary.load(humanoid, "Jump", Priority.Action, false)
+local doubleJumpTrack = AnimationLibrary.load(humanoid, "DoubleJump", Priority.Action2, false)
+local landingTrack = AnimationLibrary.load(humanoid, "Landing", Priority.Action2, false)
+
+local connections: { RBXScriptConnection } = {}
+local airborne = false
+local usedDoubleJump = false
+local highestY = root.Position.Y
+local shockwaveId = 0
+local landingId = 0
+
+---------------------------------------------------------------- shockwave ring
+
+local shockwave = Instance.new("ParticleEmitter")
+shockwave.Name = "DoubleJumpShockwave"
+shockwave.Enabled = false
+shockwave.Rate = 250
+shockwave.Lifetime = NumberRange.new(0.25, 0.35)
+shockwave.Speed = NumberRange.new(22, 26)
+shockwave.Drag = 4
+shockwave.LightEmission = 0.8
+shockwave.Color = ColorSequence.new(Color3.fromRGB(235, 215, 255), Color3.fromRGB(150, 60, 255))
+shockwave.Size = NumberSequence.new(0.9, 0)
+shockwave.Transparency = NumberSequence.new(0.1, 1)
+-- a flat disc that only uses its outer edge = a ring moving outward
+shockwave.EmissionDirection = Enum.NormalId.Top
+shockwave.Shape = Enum.ParticleEmitterShape.Disc
+shockwave.ShapeStyle = Enum.ParticleEmitterShapeStyle.Surface
+shockwave.ShapeInOut = Enum.ParticleEmitterShapeInOut.Outward
+shockwave.Parent = root
+
+local function playShockwave()
+	shockwaveId += 1
+	local id = shockwaveId
+	shockwave.Enabled = true
+	task.delay(SHOCKWAVE_TIME, function()
+		if id == shockwaveId then
+			shockwave.Enabled = false
+		end
+	end)
+end
+
+---------------------------------------------------------------- double jump
+
+local function doubleJump()
+	usedDoubleJump = true
+
+	-- replace the vertical speed, so it feels the same whether you rise or fall
+	local velocity = root.AssemblyLinearVelocity
+	root.AssemblyLinearVelocity = Vector3.new(velocity.X, DOUBLE_JUMP_SPEED, velocity.Z)
+	highestY = root.Position.Y
+
+	if jumpTrack then
+		jumpTrack:Stop(0.05)
+	end
+	if doubleJumpTrack then
+		doubleJumpTrack:Play(0.05)
+	end
+	playShockwave()
+end
+
+---------------------------------------------------------------- landing
+
+local function slowDown()
+	landingId += 1
+	local id = landingId
+	character:SetAttribute("SpeedOverride", LANDING_WALK_SPEED) -- MovementController reads this
+	task.delay(LANDING_SLOW_TIME, function()
+		if id == landingId then
+			character:SetAttribute("SpeedOverride", nil)
+		end
+	end)
+end
+
+local function land()
+	if not airborne then
+		return
+	end
+	airborne = false
+	usedDoubleJump = false
+
+	if jumpTrack then
+		jumpTrack:Stop(0.1)
+	end
+	if doubleJumpTrack then
+		doubleJumpTrack:Stop(0.1)
+	end
+
+	if highestY - root.Position.Y > HARD_FALL_STUDS then
+		if landingTrack then
+			landingTrack:Play(0.05)
+		end
+		slowDown()
+	end
+end
+
+---------------------------------------------------------------- events
+
+table.insert(connections, humanoid.StateChanged:Connect(function(_, state)
+	if state == State.Jumping then
+		airborne = true
+		highestY = root.Position.Y
+		if jumpTrack then
+			jumpTrack:Play(0.05)
+		end
+	elseif state == State.Freefall then
+		if not airborne then -- walked off an edge
+			airborne = true
+			highestY = root.Position.Y
+		end
+	elseif state == State.Landed then
+		land()
+	elseif state == State.Swimming or state == State.Climbing or state == State.Seated then
+		-- water, ladders and seats end the fall without a hard landing
+		highestY = root.Position.Y
+		land()
+	end
+end))
+
+-- the fall is measured from the highest point of the jump
+table.insert(connections, RunService.Heartbeat:Connect(function()
+	if airborne then
+		if character:GetAttribute("WallRunning") or character:GetAttribute("Dashing") then
+			highestY = root.Position.Y
+		else
+			highestY = math.max(highestY, root.Position.Y)
+		end
+	end
+end))
+
+table.insert(connections, UserInputService.InputBegan:Connect(function(input)
+	if input.KeyCode ~= Enum.KeyCode.Space or UserInputService:GetFocusedTextBox() then
+		return
+	end
+	if usedDoubleJump or not airborne or humanoid.FloorMaterial ~= Enum.Material.Air then
+		return
+	end
+	-- next to a wall the same key is a wall jump (WallMovement handles it)
+	if character:GetAttribute("CanWallJump") or character:GetAttribute("Dashing") then
+		return
+	end
+	doubleJump()
+end))
+
+humanoid.Died:Once(function()
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	table.clear(connections)
+	shockwave:Destroy()
+	character:SetAttribute("SpeedOverride", nil)
+	for _, track in { jumpTrack, doubleJumpTrack, landingTrack } do
+		track:Stop(0)
+	end
+end)
+]]></ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="LocalScript" referent="RBX8"><Properties><string name="Name">WallMovement</string><ProtectedString name="Source"><![CDATA[-- WallMovement (LocalScript, parent: StarterPlayer > StarterCharacterScripts)
+-- Wall run (hold W beside a wall in the air) and wall jump (Space while touching a wall).
+
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local WALL_DISTANCE = 3.5
+local MAX_WALL_SLOPE = 0.3 -- 0 = only perfectly vertical walls
+
+local GRAVITY_CANCELLED = 0.85 -- 0.85 = the wall run feels 15% of normal gravity
+local MAX_WALL_RUN_TIME = 1.6
+local MIN_WALL_RUN_SPEED = 6
+local START_FALL_SPEED = -4 -- a fast fall is softened to this when the run starts
+
+local WALL_JUMP_AWAY = 42
+local WALL_JUMP_UP = 52
+local WALL_JUMP_HOLD = 0.2 -- seconds the launch direction is protected from the movement keys
+local WALL_COOLDOWN = 0.35
+local ALLOW_SAME_WALL_CLIMB = false -- true = the same flat wall can be jumped again after the cooldown
+
+local character = script.Parent
+local humanoid = character:WaitForChild("Humanoid") :: Humanoid
+local root = character:WaitForChild("HumanoidRootPart") :: BasePart
+local AnimationLibrary = require(character:WaitForChild("AnimationLibrary"))
+
+local Priority = Enum.AnimationPriority
+local runTracks = {
+	Left = AnimationLibrary.load(humanoid, "WallRunLeft", Priority.Action2, true),
+	Right = AnimationLibrary.load(humanoid, "WallRunRight", Priority.Action2, true),
+}
+local wallJumpTrack = AnimationLibrary.load(humanoid, "WallJump", Priority.Action3, false)
+
+local connections: { RBXScriptConnection } = {}
+
+---------------------------------------------------------------- physics movers
+
+local attachment = Instance.new("Attachment")
+attachment.Name = "WallMovementAttachment"
+attachment.Parent = root
+
+-- pushes up against gravity during a wall run
+local antiGravity = Instance.new("VectorForce")
+antiGravity.Attachment0 = attachment
+antiGravity.RelativeTo = Enum.ActuatorRelativeTo.World
+antiGravity.ApplyAtCenterOfMass = true
+antiGravity.Enabled = false
+antiGravity.Parent = root
+
+-- holds only the sideways launch of a wall jump; up and down stay free for gravity
+local launch = Instance.new("LinearVelocity")
+launch.Attachment0 = attachment
+launch.RelativeTo = Enum.ActuatorRelativeTo.World
+launch.VelocityConstraintMode = Enum.VelocityConstraintMode.Plane
+launch.PrimaryTangentAxis = Vector3.xAxis
+launch.SecondaryTangentAxis = Vector3.zAxis
+launch.MaxForce = math.huge
+launch.Enabled = false
+launch.Parent = root
+
+---------------------------------------------------------------- finding walls
+
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+rayParams.FilterDescendantsInstances = { character }
+rayParams.RespectCanCollide = true
+
+local function castWall(direction: Vector3): RaycastResult?
+	local result = Workspace:Raycast(root.Position, direction * WALL_DISTANCE, rayParams)
+	if result and math.abs(result.Normal.Y) <= MAX_WALL_SLOPE then
+		return result
+	end
+	return nil
+end
+
+local function findWalls()
+	local right = root.CFrame.RightVector
+	return {
+		Left = castWall(-right),
+		Right = castWall(right),
+		Front = castWall(root.CFrame.LookVector),
+	}
+end
+
+local function nearestWall(walls): RaycastResult?
+	local nearest = nil
+	for _, result in walls do
+		if not nearest or result.Distance < nearest.Distance then
+			nearest = result
+		end
+	end
+	return nearest
+end
+
+---------------------------------------------------------------- one-wall rules
+
+local lastJumpTimes = setmetatable({}, { __mode = "k" }) -- [wall part] = time of the last wall jump
+local lastWall: Instance? = nil
+local lastNormal = Vector3.zero
+
+local function canJumpFrom(wall: RaycastResult): boolean
+	if os.clock() - (lastJumpTimes[wall.Instance] or -math.huge) < WALL_COOLDOWN then
+		return false
+	end
+	-- the same face twice in a row is climbing; the other side of the part is allowed
+	local sameFace = wall.Instance == lastWall and wall.Normal:Dot(lastNormal) > 0.95
+	return ALLOW_SAME_WALL_CLIMB or not sameFace
+end
+
+---------------------------------------------------------------- wall run
+
+local runSide: string? = nil
+local runStarted = 0
+local runSpent = false -- one wall run per wall; touching the ground or a wall jump gives it back
+
+local function stopWallRun()
+	if not runSide then
+		return
+	end
+	if runTracks[runSide] then
+		runTracks[runSide]:Stop(0.1)
+	end
+	runSide = nil
+	runSpent = true
+	antiGravity.Enabled = false
+	character:SetAttribute("WallRunning", nil)
+end
+
+local function startWallRun(side: string)
+	runSide = side
+	runStarted = os.clock()
+
+	antiGravity.Force = Vector3.yAxis * root.AssemblyMass * Workspace.Gravity * GRAVITY_CANCELLED
+	antiGravity.Enabled = true
+
+	local velocity = root.AssemblyLinearVelocity
+	root.AssemblyLinearVelocity = Vector3.new(velocity.X, math.max(velocity.Y, START_FALL_SPEED), velocity.Z)
+
+	if runTracks[side] then
+		runTracks[side]:Play(0.1)
+	end
+	character:SetAttribute("WallRunning", true)
+end
+
+local function wantsWallRun(): boolean
+	if UserInputService:GetFocusedTextBox() or not UserInputService:IsKeyDown(Enum.KeyCode.W) then
+		return false
+	end
+	-- moving forward: real speed in the direction the character faces
+	return humanoid.MoveDirection.Magnitude > 0
+		and root.AssemblyLinearVelocity:Dot(root.CFrame.LookVector) > MIN_WALL_RUN_SPEED
+end
+
+---------------------------------------------------------------- wall jump
+
+local launchId = 0
+
+local function wallJump(wall: RaycastResult)
+	stopWallRun()
+	runSpent = false
+	lastJumpTimes[wall.Instance] = os.clock()
+	lastWall = wall.Instance
+	lastNormal = wall.Normal
+
+	local away = Vector3.new(wall.Normal.X, 0, wall.Normal.Z).Unit
+
+	-- face the new direction, and keep AutoRotate from turning the character straight back
+	humanoid.AutoRotate = false
+	root.CFrame = CFrame.lookAt(root.Position, root.Position + away)
+	root.AssemblyLinearVelocity = away * WALL_JUMP_AWAY + Vector3.yAxis * WALL_JUMP_UP
+
+	launch.PlaneVelocity = Vector2.new(away.X, away.Z) * WALL_JUMP_AWAY
+	launch.Enabled = true
+	if wallJumpTrack then
+		wallJumpTrack:Play(0.05)
+	end
+
+	launchId += 1
+	local id = launchId
+	task.delay(WALL_JUMP_HOLD, function()
+		if id == launchId then
+			launch.Enabled = false
+			humanoid.AutoRotate = true
+		end
+	end)
+end
+
+---------------------------------------------------------------- events
+
+table.insert(connections, RunService.Heartbeat:Connect(function()
+	local inAir = humanoid.FloorMaterial == Enum.Material.Air
+	if not inAir then
+		runSpent = false
+		lastWall = nil
+	end
+
+	if character:GetAttribute("Dashing") and launch.Enabled then
+		launch.Enabled = false -- a dash replaces the launch
+		humanoid.AutoRotate = true
+	end
+
+	if not inAir or character:GetAttribute("Dashing") or humanoid.Sit then
+		stopWallRun()
+		character:SetAttribute("CanWallJump", nil)
+		return
+	end
+
+	local walls = findWalls()
+	local nearest = nearestWall(walls)
+	-- JumpController reads this, so one press of Space is never two jumps
+	character:SetAttribute("CanWallJump", if nearest and canJumpFrom(nearest) then true else nil)
+
+	if runSide then
+		local timedOut = os.clock() - runStarted > MAX_WALL_RUN_TIME
+		if timedOut or not walls[runSide] or not wantsWallRun() then
+			stopWallRun()
+		end
+	elseif not runSpent and not launch.Enabled and wantsWallRun() then
+		if walls.Left then
+			startWallRun("Left")
+		elseif walls.Right then
+			startWallRun("Right")
+		end
+	end
+end))
+
+table.insert(connections, UserInputService.InputBegan:Connect(function(input)
+	if input.KeyCode ~= Enum.KeyCode.Space or UserInputService:GetFocusedTextBox() then
+		return
+	end
+	-- the attribute was set on the last frame, so both scripts agree on what this press means
+	if not character:GetAttribute("CanWallJump") or humanoid.FloorMaterial ~= Enum.Material.Air then
+		return
+	end
+	local wall = nearestWall(findWalls())
+	if wall and canJumpFrom(wall) then
+		wallJump(wall)
+	end
+end))
+
+humanoid.Died:Once(function()
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	table.clear(connections)
+	stopWallRun()
+	launchId += 1
+	attachment:Destroy()
+	antiGravity:Destroy()
+	launch:Destroy()
+	character:SetAttribute("CanWallJump", nil)
+	if wallJumpTrack then
+		wallJumpTrack:Stop(0)
+	end
+end)
+]]></ProtectedString><bool name="Disabled">false</bool></Properties></Item><Item class="LocalScript" referent="RBX9"><Properties><string name="Name">PhaseDash</string><ProtectedString name="Source"><![CDATA[-- PhaseDash (LocalScript, parent: StarterPlayer > StarterCharacterScripts)
+-- Press Q: ask the server for a dash. When it says yes, move, pass through walls, and get out safely.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local Workspace = game:GetService("Workspace")
+
+local DASH_KEY = Enum.KeyCode.Q
+local DASH_DISTANCE = 35
+local DASH_TIME = 0.25
+local MAX_EXTRA_TIME = 0.5 -- extra phasing if the dash ends inside a wall
+local COOLDOWN = 3 -- only saves useless requests; the server has the real cooldown
+
+local PHASING_GROUP = "Players"
+local WALL_GROUP = "PhaseableWalls"
+
+local character = script.Parent
+local humanoid = character:WaitForChild("Humanoid") :: Humanoid
+local root = character:WaitForChild("HumanoidRootPart") :: BasePart
+local head = character:WaitForChild("Head") :: BasePart
+local remote = ReplicatedStorage:WaitForChild("PhaseDashEvent") :: RemoteEvent
+local AnimationLibrary = require(character:WaitForChild("AnimationLibrary"))
+
+local dashTrack = AnimationLibrary.load(humanoid, "PhaseDash", Enum.AnimationPriority.Action3, false)
+
+local connections: { RBXScriptConnection } = {}
+local lastRequest = -math.huge
+local dashing = false
+
+local attachment = Instance.new("Attachment")
+attachment.Name = "PhaseDashAttachment"
+attachment.Parent = root
+
+local mover = Instance.new("LinearVelocity")
+mover.Attachment0 = attachment
+mover.RelativeTo = Enum.ActuatorRelativeTo.World
+mover.VelocityConstraintMode = Enum.VelocityConstraintMode.Vector
+mover.MaxForce = math.huge
+mover.Enabled = false
+mover.Parent = root
+
+---------------------------------------------------------------- helpers
+
+local overlap = OverlapParams.new()
+overlap.FilterType = Enum.RaycastFilterType.Exclude
+overlap.FilterDescendantsInstances = { character }
+
+local function isInsideWall(): boolean
+	for _, bodyPart in { root, head } do
+		for _, part in Workspace:GetPartsInPart(bodyPart, overlap) do
+			if part.CollisionGroup == WALL_GROUP then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- The server sets this for everyone. Setting it here too means the wall opens (and closes)
+-- on this player's screen at exactly the right moment, whatever the ping is.
+local function setCollisionGroup(groupName: string)
+	for _, part in character:GetDescendants() do
+		if part:IsA("BasePart") then
+			part.CollisionGroup = groupName
+		end
+	end
+end
+
+---------------------------------------------------------------- the dash
+
+local function dash()
+	dashing = true
+	character:SetAttribute("Dashing", true)
+
+	local look = root.CFrame.LookVector
+	local direction = Vector3.new(look.X, 0, look.Z).Unit
+	local startCFrame = root.CFrame
+
+	setCollisionGroup(PHASING_GROUP)
+	mover.VectorVelocity = direction * (DASH_DISTANCE / DASH_TIME)
+	mover.Enabled = true
+	if dashTrack then
+		dashTrack:Play(0.03)
+	end
+
+	local started = os.clock()
+	while os.clock() - started < DASH_TIME and humanoid.Health > 0 do
+		RunService.Heartbeat:Wait()
+	end
+
+	-- Safety check: still inside a wall? Keep phasing and keep moving forward until clear.
+	local extraStarted = os.clock()
+	while humanoid.Health > 0 and isInsideWall() do
+		if os.clock() - extraStarted > MAX_EXTRA_TIME then
+			-- the wall is thicker than the dash can cross: go back to where it began
+			character:PivotTo(startCFrame)
+			break
+		end
+		RunService.Heartbeat:Wait()
+	end
+
+	mover.Enabled = false
+	-- leave with normal walking speed instead of flying on
+	root.AssemblyLinearVelocity = direction * humanoid.WalkSpeed
+	setCollisionGroup("Default")
+	character:SetAttribute("Dashing", nil)
+	dashing = false
+	remote:FireServer("Finish")
+end
+
+---------------------------------------------------------------- events
+
+table.insert(connections, UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed or input.KeyCode ~= DASH_KEY then
+		return
+	end
+	if dashing or humanoid.Sit or os.clock() - lastRequest < COOLDOWN then
+		return
+	end
+	lastRequest = os.clock()
+	remote:FireServer("Start")
+end))
+
+table.insert(connections, remote.OnClientEvent:Connect(function(message)
+	if message == "Approved" and not dashing and humanoid.Health > 0 then
+		dash()
+	end
+end))
+
+humanoid.Died:Once(function()
+	for _, connection in connections do
+		connection:Disconnect()
+	end
+	table.clear(connections)
+	mover:Destroy()
+	attachment:Destroy()
+	if dashTrack then
+		dashTrack:Stop(0)
+	end
+end)
+]]></ProtectedString><bool name="Disabled">false</bool></Properties></Item></roblox>

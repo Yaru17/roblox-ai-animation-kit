@@ -1,0 +1,212 @@
+{
+ "name": "LedgeClimb",
+ "free": true,
+ "priority": "Action2",
+ "keys": [
+  {
+   "t": 0,
+   "ease": "in",
+   "torso": {
+    "lean": -4,
+    "turn": 0,
+    "roll": 0,
+    "y": 0
+   },
+   "RL": {
+    "swing": 6,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LL": {
+    "swing": 14,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "RA": {
+    "swing": -168,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0.1
+    ]
+   },
+   "LA": {
+    "swing": -168,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0.1
+    ]
+   }
+  },
+  {
+   "t": 0.14,
+   "ease": "out",
+   "torso": {
+    "lean": 14,
+    "turn": 0,
+    "roll": 0,
+    "y": 0.4
+   },
+   "RL": {
+    "swing": -34,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.8,
+     0.4
+    ]
+   },
+   "LL": {
+    "swing": 26,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0
+    ]
+   },
+   "RA": {
+    "swing": -110,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.4
+    ]
+   },
+   "LA": {
+    "swing": -110,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.4
+    ]
+   }
+  },
+  {
+   "t": 0.3,
+   "ease": "inout",
+   "torso": {
+    "lean": 40,
+    "turn": 0,
+    "roll": 0,
+    "y": 1.2
+   },
+   "head": {
+    "pitch": 14
+   },
+   "RL": {
+    "swing": -58,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     1.1,
+     0.6
+    ]
+   },
+   "LL": {
+    "swing": 34,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": -24,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.6,
+     0.2
+    ]
+   },
+   "LA": {
+    "swing": -24,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.6,
+     0.2
+    ]
+   }
+  },
+  {
+   "t": 0.46,
+   "torso": {
+    "lean": 12,
+    "turn": 0,
+    "roll": 0,
+    "y": 0.6
+   },
+   "head": {
+    "pitch": 0
+   },
+   "RL": {
+    "swing": -20,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.3,
+     0.1
+    ]
+   },
+   "LL": {
+    "swing": 16,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": 6,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": 6,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

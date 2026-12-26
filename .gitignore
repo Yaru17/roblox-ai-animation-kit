@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+LOCAL.md
+.DS_Store
+vendor/
+skills/roblox/kit/models/

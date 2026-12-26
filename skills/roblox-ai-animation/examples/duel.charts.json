@@ -1,0 +1,24 @@
+{
+  "Hero": [
+    {"id": "ready", "hold": 252, "body": "turn_r*0.5", "head": "front", "r_arm": {"aim": [0.35, -0.95, -0.25], "reach": 1}, "l_arm": "loose", "legs": "fight_l short"},
+    {"id": "duck", "in": 13, "move": "snap", "hold": 13, "go": [0, 0.5], "body": ["wind_l*0.8", {"drop": 1.05, "lean": 36}], "head": "front", "r_arm": {"aim": [-0.5, -0.5, 0.3], "reach": 0.95}, "l_arm": "low_back", "legs": "deep_l"},
+    {"id": "cut1", "in": 4, "move": "strike", "stop": 9, "hold": 7, "hit": "r_hand", "go": [0, 1.5], "body": ["wind_r*0.9", {"lean": -10}], "head": "front", "r_arm": {"aim": [0.7, 0.75, 0.6], "reach": 1.2}, "l_arm": "swept", "legs": "lunge_l"},
+    {"id": "back", "in": 18, "move": "settle", "hold": 10, "go": [0, 0.6], "body": ["turn_r*0.7", {"drop": 0.35, "lean": 12}], "r_arm": {"aim": [0.6, -0.5, -0.7], "reach": 1}, "l_arm": "ready", "legs": "fight_l"},
+    {"id": "load", "in": 13, "move": "slow", "hold": 3, "go": [0, 0.8], "body": [{"drop": 0.95, "lean": 30}], "r_arm": "low_back", "l_arm": "low_back", "legs": "fight_l"},
+    {"id": "rise", "in": 16, "move": "leap", "go": [1.3, 4.2, 2.6], "body": [{"lean": -16}], "r_arm": {"aim": [0.25, 1, -0.35], "reach": 1.15}, "l_arm": {"aim": [-0.3, 0.9, 0.4], "reach": 1.05}, "legs": "tuck"},
+    {"id": "cut2", "in": 4, "move": "strike", "stop": 13, "hit": "r_hand", "go": [1.6, 2.6, 4.4], "body": ["throw_r", {"lean": 34}], "r_arm": {"aim": [0.35, -0.42, 1], "reach": 1.3}, "l_arm": "swept", "legs": "tuck*0.6"},
+    {"id": "land", "in": 10, "move": "fall", "hold": 84, "go": [1.7, 0, 9.6], "body": [{"drop": 1.05, "lean": 36}], "head": "down*0.6", "r_arm": {"aim": [0.9, -0.35, -0.5], "reach": 1.1}, "l_arm": {"aim": [-0.35, -0.9, 0.35], "reach": 1}, "legs": "deep_l"},
+    {"id": "up", "in": 38, "move": "settle", "hold": 120, "go": [1.7, 10.0], "body": "tall turn_r*0.3", "head": "front", "r_arm": {"aim": [0.45, -0.9, 0.15], "reach": 1}, "l_arm": "loose", "legs": "easy"}
+  ],
+  "Rival": [
+    {"id": "st", "hold": 150, "body": "hunch*0.6", "head": "glare", "r_arm": "loose", "l_arm": "loose", "legs": "stride_l"},
+    {"id": "s1", "in": 20, "move": "ease", "hold": 4, "go": [0, 1.0], "body": "hunch*0.7 turn_r*0.4", "legs": "stride_r"},
+    {"id": "s2", "in": 20, "move": "ease", "hold": 4, "go": [0, 2.0], "body": "hunch*0.6 turn_r*0.6", "legs": "stride_l"},
+    {"id": "wind", "in": 26, "move": "slow", "hold": 12, "go": [0, 2.2], "body": ["wind_r*1.3", {"drop": 0.35, "lean": -6}], "r_arm": {"aim": [0.7, 0.6, -0.9], "reach": 1.15}, "l_arm": "reach", "legs": "fight_l long"},
+    {"id": "miss", "in": 5, "move": "strike", "hold": 39, "go": [0, 3.3], "body": ["throw_r*1.2", {"lean": 26}], "r_arm": {"aim": [-0.55, 0.15, 1], "reach": 1.25}, "l_arm": "swept", "legs": "lunge_l"},
+    {"id": "r1", "in": 2, "move": "snap", "stop": 9, "hold": 2, "go": [0, 2.7], "body": [{"lean": -30, "turn": 26, "drop": 0.1}], "head": {"nod": -24, "turn": -14}, "r_arm": {"aim": [0.9, 0.7, 0.2], "reach": 1.1}, "l_arm": {"aim": [-0.9, 0.5, 0.4], "reach": 1.1}, "legs": "stride_l"},
+    {"id": "stag", "in": 20, "move": "settle", "hold": 47, "go": [0, 1.6], "body": [{"lean": 18, "turn": -8, "drop": 0.4}], "head": "down*0.5", "r_arm": "low_back*0.4", "l_arm": {"aim": [0.35, 0.2, 0.8], "reach": 0.7}, "legs": "fight_l"},
+    {"id": "r2", "in": 2, "move": "snap", "stop": 13, "hold": 2, "go": [0, 1.5], "body": [{"lean": 34, "turn": 30, "drop": 0.6}], "head": {"nod": 30, "turn": 20}, "r_arm": {"aim": [0.9, -0.2, -0.7], "reach": 1.1}, "l_arm": {"aim": [-0.9, -0.1, -0.6], "reach": 1.1}, "legs": "fight_l"},
+    {"id": "kneel", "in": 30, "move": "settle", "hold": 220, "go": [0, 1.6], "body": [{"lean": 12, "drop": 1.15}], "head": "down*0.8", "r_arm": "loose", "l_arm": "loose", "legs": "deep_l"}
+  ]
+}

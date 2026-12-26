@@ -1,0 +1,215 @@
+{
+ "name": "Vault",
+ "free": true,
+ "priority": "Action2",
+ "keys": [
+  {
+   "t": 0,
+   "ease": "out",
+   "torso": {
+    "lean": 30,
+    "turn": 0,
+    "roll": 0,
+    "y": 0
+   },
+   "RL": {
+    "swing": 36,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LL": {
+    "swing": -30,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0.3
+    ]
+   },
+   "RA": {
+    "swing": -96,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.4
+    ]
+   },
+   "LA": {
+    "swing": -96,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.4
+    ]
+   }
+  },
+  {
+   "t": 0.12,
+   "ease": "inout",
+   "torso": {
+    "lean": 62,
+    "turn": 0,
+    "roll": 0,
+    "y": 0.7
+   },
+   "head": {
+    "pitch": 12
+   },
+   "RL": {
+    "swing": 20,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     0.9,
+     0.4
+    ]
+   },
+   "LL": {
+    "swing": 8,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     1.0,
+     0.4
+    ]
+   },
+   "RA": {
+    "swing": -66,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.5,
+     0.4
+    ]
+   },
+   "LA": {
+    "swing": -66,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.5,
+     0.4
+    ]
+   }
+  },
+  {
+   "t": 0.27,
+   "ease": "inout",
+   "torso": {
+    "lean": 26,
+    "turn": 0,
+    "roll": 0,
+    "y": 0.6
+   },
+   "head": {
+    "pitch": 4
+   },
+   "RL": {
+    "swing": -74,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.8,
+     0.8
+    ]
+   },
+   "LL": {
+    "swing": -60,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.8,
+     0.7
+    ]
+   },
+   "RA": {
+    "swing": 10,
+    "out": 14,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.4,
+     0
+    ]
+   },
+   "LA": {
+    "swing": 10,
+    "out": 14,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.4,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.42,
+   "torso": {
+    "lean": 18,
+    "turn": 0,
+    "roll": 0,
+    "y": -0.1
+   },
+   "head": {
+    "pitch": 0
+   },
+   "RL": {
+    "swing": -30,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0.2
+    ]
+   },
+   "LL": {
+    "swing": 28,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": 34,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -30,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

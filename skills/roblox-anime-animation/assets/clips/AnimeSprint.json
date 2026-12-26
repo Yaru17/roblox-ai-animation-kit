@@ -1,0 +1,457 @@
+{
+ "name": "AnimeSprint",
+ "loop": true,
+ "priority": "Action",
+ "keys": [
+  {
+   "t": 0.0,
+   "torso": {
+    "lean": 44,
+    "turn": 6,
+    "roll": 2,
+    "air": 0
+   },
+   "head": {
+    "pitch": 6
+   },
+   "RL": {
+    "swing": -52,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0.45
+    ]
+   },
+   "LL": {
+    "swing": 84,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0
+    ]
+   },
+   "RA": {
+    "swing": 48,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LA": {
+    "swing": 54,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   }
+  },
+  {
+   "t": 0.0528,
+   "torso": {
+    "lean": 47,
+    "turn": 3,
+    "roll": 1,
+    "air": 0
+   },
+   "RL": {
+    "swing": -4,
+    "out": 1,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0.25
+    ]
+   },
+   "LL": {
+    "swing": 92,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.1
+    ]
+   },
+   "RA": {
+    "swing": 52,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LA": {
+    "swing": 50,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   }
+  },
+  {
+   "t": 0.1144,
+   "torso": {
+    "lean": 48,
+    "turn": -3,
+    "roll": -1,
+    "air": 0
+   },
+   "RL": {
+    "swing": 50,
+    "out": 1,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "LL": {
+    "swing": 10,
+    "out": 1,
+    "twist": 0,
+    "slide": [
+     0,
+     1.45,
+     0.7
+    ]
+   },
+   "RA": {
+    "swing": 55,
+    "out": 19,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LA": {
+    "swing": 48,
+    "out": 15,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   }
+  },
+  {
+   "t": 0.176,
+   "torso": {
+    "lean": 45,
+    "turn": -6,
+    "roll": -2,
+    "air": 0.5
+   },
+   "RL": {
+    "swing": 80,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     -0.1
+    ]
+   },
+   "LL": {
+    "swing": -62,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.85,
+     0.7
+    ]
+   },
+   "RA": {
+    "swing": 54,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LA": {
+    "swing": 48,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   }
+  },
+  {
+   "t": 0.22,
+   "torso": {
+    "lean": 44,
+    "turn": -6,
+    "roll": -2,
+    "air": 0
+   },
+   "head": {
+    "pitch": 6
+   },
+   "LA": {
+    "swing": 48,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "RA": {
+    "swing": 54,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LL": {
+    "swing": -52,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0.45
+    ]
+   },
+   "RL": {
+    "swing": 84,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.2728,
+   "torso": {
+    "lean": 47,
+    "turn": -3,
+    "roll": -1,
+    "air": 0
+   },
+   "LA": {
+    "swing": 52,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "RA": {
+    "swing": 50,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LL": {
+    "swing": -4,
+    "out": 1,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0.25
+    ]
+   },
+   "RL": {
+    "swing": 92,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     1.15,
+     0.1
+    ]
+   }
+  },
+  {
+   "t": 0.3344,
+   "torso": {
+    "lean": 48,
+    "turn": 3,
+    "roll": 1,
+    "air": 0
+   },
+   "LA": {
+    "swing": 55,
+    "out": 19,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "RA": {
+    "swing": 48,
+    "out": 15,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LL": {
+    "swing": 50,
+    "out": 1,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "RL": {
+    "swing": 10,
+    "out": 1,
+    "twist": 0,
+    "slide": [
+     0,
+     1.45,
+     0.7
+    ]
+   }
+  },
+  {
+   "t": 0.396,
+   "torso": {
+    "lean": 45,
+    "turn": 6,
+    "roll": 2,
+    "air": 0.5
+   },
+   "LA": {
+    "swing": 54,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "RA": {
+    "swing": 48,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LL": {
+    "swing": 80,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     -0.1
+    ]
+   },
+   "RL": {
+    "swing": -62,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.85,
+     0.7
+    ]
+   }
+  },
+  {
+   "t": 0.44,
+   "torso": {
+    "lean": 44,
+    "turn": 6,
+    "roll": 2,
+    "air": 0
+   },
+   "head": {
+    "pitch": 6
+   },
+   "RL": {
+    "swing": -52,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0.45
+    ]
+   },
+   "LL": {
+    "swing": 84,
+    "out": 2,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0
+    ]
+   },
+   "RA": {
+    "swing": 48,
+    "out": 16,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   },
+   "LA": {
+    "swing": 54,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.15,
+     -0.35
+    ]
+   }
+  }
+ ]
+}

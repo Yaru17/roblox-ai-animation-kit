@@ -1,0 +1,335 @@
+{
+ "name": "PhaseDash",
+ "priority": "Action3",
+ "prop": "sword",
+ "trail": true,
+ "markers": [
+  {
+   "t": 0.05,
+   "name": "DashStart"
+  },
+  {
+   "t": 0.3,
+   "name": "DashEnd"
+  }
+ ],
+ "keys": [
+  {
+   "torso": {
+    "lean": 10,
+    "turn": -32,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 2,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 26,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.22,
+     -0.25
+    ]
+   },
+   "LL": {
+    "swing": -24,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.22,
+     0.3
+    ]
+   },
+   "RA": {
+    "swing": -34,
+    "out": 16,
+    "twist": -14,
+    "slide": [
+     0,
+     0.05,
+     0.25
+    ]
+   },
+   "LA": {
+    "swing": -58,
+    "out": -10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.05,
+     0.35
+    ]
+   },
+   "t": 0,
+   "ease": "out"
+  },
+  {
+   "t": 0.05,
+   "ease": "out",
+   "torso": {
+    "lean": 30,
+    "turn": -40,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 6,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 48,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": -46,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.8,
+     0.5
+    ]
+   },
+   "RA": {
+    "swing": 52,
+    "out": 14,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     -0.3
+    ]
+   },
+   "LA": {
+    "swing": -80,
+    "out": -6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0.5
+    ]
+   }
+  },
+  {
+   "t": 0.11,
+   "ease": "linear",
+   "torso": {
+    "lean": 58,
+    "turn": -30,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 10,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 84,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.35,
+     0
+    ]
+   },
+   "LL": {
+    "swing": -40,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     1.0,
+     0.8
+    ]
+   },
+   "RA": {
+    "swing": 62,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     -0.3
+    ]
+   },
+   "LA": {
+    "swing": -112,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0.6
+    ]
+   }
+  },
+  {
+   "t": 0.3,
+   "ease": "out",
+   "torso": {
+    "lean": 58,
+    "turn": -30,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 10,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 86,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.35,
+     0
+    ]
+   },
+   "LL": {
+    "swing": -42,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     1.0,
+     0.8
+    ]
+   },
+   "RA": {
+    "swing": 64,
+    "out": 18,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     -0.3
+    ]
+   },
+   "LA": {
+    "swing": -112,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.2,
+     0.6
+    ]
+   }
+  },
+  {
+   "t": 0.38,
+   "ease": "inout",
+   "torso": {
+    "lean": -8,
+    "turn": -46,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 0,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 34,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.75,
+     -0.3
+    ]
+   },
+   "LL": {
+    "swing": -46,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0.7,
+     0.4
+    ]
+   },
+   "RA": {
+    "swing": 24,
+    "out": 30,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -40,
+    "out": 20,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "torso": {
+    "lean": 10,
+    "turn": -32,
+    "roll": 0
+   },
+   "head": {
+    "pitch": 2,
+    "turn": 0
+   },
+   "RL": {
+    "swing": 26,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.22,
+     -0.25
+    ]
+   },
+   "LL": {
+    "swing": -24,
+    "out": 6,
+    "twist": 0,
+    "slide": [
+     0,
+     0.22,
+     0.3
+    ]
+   },
+   "RA": {
+    "swing": -34,
+    "out": 16,
+    "twist": -14,
+    "slide": [
+     0,
+     0.05,
+     0.25
+    ]
+   },
+   "LA": {
+    "swing": -58,
+    "out": -10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.05,
+     0.35
+    ]
+   },
+   "t": 0.52
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "name": "DodgeBack",
+ "priority": "Action2",
+ "keys": [
+  {
+   "t": 0,
+   "ease": "out",
+   "torso": {
+    "lean": 6,
+    "turn": 0,
+    "roll": 0
+   },
+   "RL": {
+    "swing": 8,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "LL": {
+    "swing": -8,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "RA": {
+    "swing": -10,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -10,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.07,
+   "ease": "out",
+   "torso": {
+    "lean": 28,
+    "turn": 0,
+    "roll": 0
+   },
+   "RL": {
+    "swing": -36,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0.2
+    ]
+   },
+   "LL": {
+    "swing": 38,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     -0.2
+    ]
+   },
+   "RA": {
+    "swing": -72,
+    "out": 14,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.3
+    ]
+   },
+   "LA": {
+    "swing": -72,
+    "out": 14,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0.3
+    ]
+   }
+  },
+  {
+   "t": 0.2,
+   "ease": "inout",
+   "torso": {
+    "lean": 20,
+    "turn": 0,
+    "roll": 0
+   },
+   "RL": {
+    "swing": -24,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0.1
+    ]
+   },
+   "LL": {
+    "swing": 24,
+    "out": 4,
+    "twist": 0,
+    "slide": [
+     0,
+     0.35,
+     -0.1
+    ]
+   },
+   "RA": {
+    "swing": -50,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -50,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "t": 0.34,
+   "ease": "out",
+   "torso": {
+    "lean": 6,
+    "turn": 0,
+    "roll": 0
+   },
+   "RL": {
+    "swing": 8,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "LL": {
+    "swing": -8,
+    "out": 3,
+    "twist": 0,
+    "slide": [
+     0,
+     0.1,
+     0
+    ]
+   },
+   "RA": {
+    "swing": -10,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   },
+   "LA": {
+    "swing": -10,
+    "out": 8,
+    "twist": 0,
+    "slide": [
+     0,
+     0,
+     0
+    ]
+   }
+  }
+ ]
+}

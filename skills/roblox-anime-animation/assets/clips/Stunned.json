@@ -1,0 +1,163 @@
+{
+ "name": "Stunned",
+ "loop": true,
+ "priority": "Action3",
+ "keys": [
+  {
+   "torso": {
+    "lean": 26,
+    "turn": 8,
+    "roll": 6
+   },
+   "head": {
+    "pitch": 36,
+    "turn": 6
+   },
+   "RL": {
+    "swing": 12,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     -0.1
+    ]
+   },
+   "LL": {
+    "swing": -14,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.45,
+     0.1
+    ]
+   },
+   "RA": {
+    "swing": 6,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.15,
+     0.1
+    ]
+   },
+   "LA": {
+    "swing": -2,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.15,
+     0.1
+    ]
+   },
+   "t": 0
+  },
+  {
+   "t": 0.45,
+   "torso": {
+    "lean": 24,
+    "turn": -8,
+    "roll": -7
+   },
+   "head": {
+    "pitch": 34,
+    "turn": -8
+   },
+   "RL": {
+    "swing": 14,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.45,
+     -0.1
+    ]
+   },
+   "LL": {
+    "swing": -12,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     0.1
+    ]
+   },
+   "RA": {
+    "swing": -2,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.15,
+     0.1
+    ]
+   },
+   "LA": {
+    "swing": 6,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.15,
+     0.1
+    ]
+   }
+  },
+  {
+   "torso": {
+    "lean": 26,
+    "turn": 8,
+    "roll": 6
+   },
+   "head": {
+    "pitch": 36,
+    "turn": 6
+   },
+   "RL": {
+    "swing": 12,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.4,
+     -0.1
+    ]
+   },
+   "LL": {
+    "swing": -14,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     0.45,
+     0.1
+    ]
+   },
+   "RA": {
+    "swing": 6,
+    "out": 10,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.15,
+     0.1
+    ]
+   },
+   "LA": {
+    "swing": -2,
+    "out": 12,
+    "twist": 0,
+    "slide": [
+     0,
+     -0.15,
+     0.1
+    ]
+   },
+   "t": 0.9
+  }
+ ]
+}
